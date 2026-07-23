@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DermaAI – Skin Disease Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🔬</span>
+      <span class="logo-text">DermaAI</span>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#upload">Diagnose</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">AI-Powered Analysis</span>
+    <h1>Intelligent Skin Disease<br/><span class="highlight">Classification System</span></h1>
+    <p>Upload a dermoscopic image and receive instant AI-powered skin disease prediction with confidence scores.</p>
+    <a href="#upload" class="btn-primary">Start Analysis →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><span class="stat-num">7</span><span class="stat-label">Skin Conditions</span></div>
+    <div class="stat-card"><span class="stat-num">10K+</span><span class="stat-label">Training Images</span></div>
+    <div class="stat-card"><span class="stat-num">CNN</span><span class="stat-label">Deep Learning</span></div>
+  </div>
+</section>
+
+<!-- UPLOAD SECTION -->
+<section class="upload-section" id="upload">
+  <div class="container">
+    <h2>Upload Skin Image</h2>
+    <p class="section-sub">Supported formats: JPG, PNG, JPEG · Max size: 16MB</p>
+
+    <div class="upload-area" id="dropZone">
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.webp" hidden/>
+      <div class="upload-icon">📷</div>
+      <p class="upload-text">Drag & drop an image here</p>
+      <p class="upload-sub">or</p>
+      <button class="btn-outline" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview-box" id="previewBox" style="display:none">
+      <img id="previewImg" src="" alt="Preview"/>
+      <div class="preview-info">
+        <span id="fileName"></span>
+        <button class="btn-ghost" onclick="clearImage()">✕ Remove</button>
+      </div>
+      <button class="btn-primary" id="analyzeBtn" onclick="analyzeImage()">🔍 Analyze Image</button>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" style="display:none">
+      <div class="spinner"></div>
+      <p>Analyzing image with AI...</p>
+    </div>
+
+    <!-- Result -->
+    <div class="result-card" id="resultCard" style="display:none">
+      <div class="result-header">
+        <h3>Analysis Result</h3>
+        <span class="result-badge" id="riskBadge"></span>
+      </div>
+      <div class="result-body">
+        <div class="result-img-col">
+          <img id="resultImg" src="" alt="Analyzed"/>
+        </div>
+        <div class="result-info-col">
+          <p class="result-label">Predicted Condition</p>
+          <h2 class="result-disease" id="resultDisease"></h2>
+          <div class="conf-bar-wrap">
+            <div class="conf-label">Confidence</div>
+            <div class="conf-bar"><div class="conf-fill" id="confFill"></div></div>
+            <div class="conf-pct" id="confPct"></div>
+          </div>
+          <!-- Top 3 -->
+          <div class="top3" id="top3"></div>
+        </div>
+      </div>
+      <p class="disclaimer" id="disclaimer"></p>
+      <button class="btn-outline" onclick="clearImage()">Analyze Another Image</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <h2>Conditions Detected</h2>
+    <div class="disease-grid">
+      <div class="disease-card"><span class="dc-icon low">🟢</span><h4>Melanocytic Nevi</h4><p>Common benign moles. Usually harmless pigmented skin spots.</p></div>
+      <div class="disease-card"><span class="dc-icon high">🔴</span><h4>Melanoma</h4><p>Serious skin cancer arising from melanocytes. Early detection is critical.</p></div>
+      <div class="disease-card"><span class="dc-icon low">🟢</span><h4>Benign Keratosis</h4><p>Non-cancerous skin growth. Includes seborrheic keratosis.</p></div>
+      <div class="disease-card"><span class="dc-icon med">🟠</span><h4>Basal Cell Carcinoma</h4><p>Most common skin cancer. Rarely spreads but needs treatment.</p></div>
+      <div class="disease-card"><span class="dc-icon med">🟠</span><h4>Actinic Keratoses</h4><p>Pre-cancerous rough patches from UV exposure.</p></div>
+      <div class="disease-card"><span class="dc-icon low">🟢</span><h4>Vascular Lesions</h4><p>Abnormalities of blood vessels visible on skin.</p></div>
+      <div class="disease-card"><span class="dc-icon low">🟢</span><h4>Dermatofibroma</h4><p>Benign fibrous nodule typically on legs.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>DermaAI · Final Year Project · Deep Learning for Skin Disease Classification</p>
+  <p class="footer-disc">⚠️ For educational purposes only. Not a substitute for medical advice.</p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

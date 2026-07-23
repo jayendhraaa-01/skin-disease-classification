@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Result — SkinAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">🩺 SkinAI</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <!-- RESULT SECTION -->
+  <section class="result-section">
+    <div class="result-container">
+
+      <!-- LEFT: Image -->
+      <div class="result-image-box">
+        <h3>Uploaded Image</h3>
+        <img src="{{ image_url }}" alt="Analyzed skin image" class="result-img" />
+        <a href="/" class="btn btn-outline" style="margin-top:1rem; display:inline-block;">
+          ← Analyze Another Image
+        </a>
+      </div>
+
+      <!-- RIGHT: Prediction Results -->
+      <div class="result-details">
+        <div class="result-header">
+          <span class="result-label">AI Prediction</span>
+          <h2>{{ result.disease_name }}</h2>
+          <div class="confidence-ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none"
+                      stroke="#e0e0e0" stroke-width="10"/>
+              <circle cx="50" cy="50" r="42" fill="none"
+                      stroke="{{ result.severity_color }}" stroke-width="10"
+                      stroke-dasharray="{{ (result.confidence * 264) | round(1) }} 264"
+                      stroke-linecap="round"
+                      transform="rotate(-90 50 50)"/>
+              <text x="50" y="45" text-anchor="middle"
+                    font-size="16" font-weight="700" fill="#1a1a2e">
+                {{ result.confidence_pct }}
+              </text>
+              <text x="50" y="62" text-anchor="middle"
+                    font-size="8" fill="#666">Confidence</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Severity Badge -->
+        <div class="severity-section">
+          <span class="severity-badge {{ result.severity | lower }}">
+            {{ result.severity }} Risk
+          </span>
+        </div>
+
+        <!-- Description -->
+        <div class="info-box">
+          <h4>📋 About this Condition</h4>
+          <p>{{ result.description }}</p>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="info-box recommendation"
+             style="border-left: 4px solid {{ result.severity_color }}">
+          <h4>💡 Recommendation</h4>
+          <p>{{ result.recommendation }}</p>
+        </div>
+
+        <!-- All Predictions Bar Chart -->
+        <div class="all-preds">
+          <h4>📊 All Disease Probabilities</h4>
+          {% for p in result.all_predictions %}
+          <div class="pred-row">
+            <span class="pred-name">{{ p.name }}</span>
+            <div class="pred-bar-wrap">
+              <div class="pred-bar"
+                   style="width: {{ (p.confidence * 100) | round(1) }}%;
+                          background: {% if loop.first %}{{ result.severity_color }}{% else %}#cbd5e1{% endif %}">
+              </div>
+            </div>
+            <span class="pred-pct">{{ p.conf_pct }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+      </div><!-- end result-details -->
+    </div><!-- end result-container -->
+  </section>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    ⚠️ <strong>Medical Disclaimer:</strong> This prediction is AI-generated and is
+    for educational purposes only. Please consult a qualified dermatologist for
+    an accurate diagnosis and appropriate treatment.
+  </div>
+
+  <footer class="footer">
+    <p>🩺 SkinAI — Final Year Major Project | Deep Learning & Computer Vision</p>
+  </footer>
+
+</body>
+</html>
